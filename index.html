@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You 💌</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-family:Arial,sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9a9e,
+            #fad0c4,
+            #fbc2eb,
+            #a6c1ee
+        );
+
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+
+    overflow:hidden;
+}
+
+@keyframes bg{
+
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+
+}
+
+
+/* Floating particles */
+
+.particle{
+    position:fixed;
+    bottom:-30px;
+    font-size:25px;
+    animation:up 8s linear infinite;
+    opacity:.7;
+}
+
+.particle:nth-child(1){
+    left:10%;
+    animation-delay:0s;
+}
+
+.particle:nth-child(2){
+    left:30%;
+    animation-delay:2s;
+}
+
+.particle:nth-child(3){
+    left:55%;
+    animation-delay:4s;
+}
+
+.particle:nth-child(4){
+    left:80%;
+    animation-delay:1s;
+}
+
+@keyframes up{
+
+    0%{
+        transform:translateY(0) rotate(0);
+        opacity:0;
+    }
+
+    20%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+
+/* Main */
+
+.card{
+
+    width:90%;
+    max-width:650px;
+
+    min-height:570px;
+
+    background:rgba(255,255,255,.88);
+
+    border-radius:40px;
+
+    padding:40px 30px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    box-shadow:
+        0 30px 80px rgba(80,40,90,.25);
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+
+/* Pages */
+
+.page{
+    display:none;
+    width:100%;
+
+    animation:show .6s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes show{
+
+    from{
+        opacity:0;
+        transform:scale(.9) translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1) translateY(0);
+    }
+
+}
+
+
+/* Top number */
+
+.number{
+
+    color:#b45d7e;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+    margin-bottom:20px;
+
+}
+
+
+/* Big icon */
+
+.icon{
+
+    font-size:70px;
+
+    margin-bottom:20px;
+
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+}
+
+
+/* Heading */
+
+h1{
+
+    font-family:Georgia,serif;
+
+    font-size:clamp(38px,7vw,60px);
+
+    color:#683f5c;
+
+    margin-bottom:22px;
+
+}
+
+
+/* Text */
+
+.text{
+
+    color:#685c68;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    max-width:500px;
+
+    margin:auto;
+
+}
+
+
+/* Special quote */
+
+.quote{
+
+    margin:25px auto;
+
+    padding:18px;
+
+    max-width:480px;
+
+    border-left:5px solid #d9789b;
+
+    background:#fff0f5;
+
+    color:#784b67;
+
+    font-style:italic;
+
+    line-height:1.7;
+
+}
+
+
+/* Buttons */
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    margin-top:30px;
+
+    padding:15px 30px;
+
+    border-radius:50px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d76d96,
+            #8c6ac4
+        );
+
+    box-shadow:
+        0 10px 25px rgba(130,70,120,.25);
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:translateY(-4px) scale(1.03);
+
+}
+
+
+/* Choice buttons */
+
+.choices{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-top:30px;
+
+    flex-wrap:wrap;
+
+}
+
+.yes{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff719a,
+            #d24c87
+        );
+
+}
+
+.no{
+
+    background:#888;
+
+}
+
+
+/* Progress */
+
+.progress{
+
+    position:absolute;
+
+    bottom:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+
+    gap:7px;
+
+}
+
+.dot{
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:20px;
+
+    background:#d3c4d0;
+
+    transition:.3s;
+
+}
+
+.dot.active{
+
+    width:28px;
+
+    background:#b96288;
+
+}
+
+
+/* Celebration */
+
+#celebration{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    display:none;
+
+}
+
+.confetti{
+
+    position:absolute;
+
+    top:-20px;
+
+    font-size:25px;
+
+    animation:fall 4s linear forwards;
+
+}
+
+@keyframes fall{
+
+    to{
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+    }
+
+}
+
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    .card{
+
+        min-height:570px;
+
+        padding:35px 20px;
+
+        border-radius:30px;
+
+    }
+
+    .text{
+
+        font-size:16px;
+
+    }
+
+    h1{
+
+        font-size:40px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- Floating -->
+
+<div class="particle">💗</div>
+<div class="particle">✨</div>
+<div class="particle">💕</div>
+<div class="particle">🌸</div>
+
+
+<div class="card">
+
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="p1">
+
+    <div class="number">
+        PAGE 01
+    </div>
+
+    <div class="icon">
+        💌
+    </div>
+
+    <h1>
+        A Letter For You
+    </h1>
+
+    <p class="text">
+        There is something I've been wanting
+        to say for a while...
+    </p>
+
+    <button onclick="go(2)">
+        Open The Letter
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="p2">
+
+    <div class="number">
+        PAGE 02
+    </div>
+
+    <div class="icon">
+        🌙
+    </div>
+
+    <h1>
+        I Know...
+    </h1>
+
+    <p class="text">
+        Sometimes one small mistake can hurt
+        someone more than we realize.
+        And honestly, I wish I could go back
+        and handle things differently.
+    </p>
+
+    <button onclick="go(3)">
+        Next →
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="p3">
+
+    <div class="number">
+        PAGE 03
+    </div>
+
+    <div class="icon">
+        🥺
+    </div>
+
+    <h1>
+        I'm Sorry
+    </h1>
+
+    <div class="quote">
+
+        "I'm not asking you to forget
+        what happened.
+        I'm only asking for a chance
+        to make things better."
+
+    </div>
+
+    <p class="text">
+        You matter, and I should have
+        remembered that in the moment.
+    </p>
+
+    <button onclick="go(4)">
+        One Last Question
+    </button>
+
+</section>
+
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="p4">
+
+    <div class="number">
+        PAGE 04
+    </div>
+
+    <div class="icon">
+        🌷
+    </div>
+
+    <h1>
+        Can You Forgive Me?
+    </h1>
+
+    <p class="text">
+        Take your time.
+        There is no pressure.
+        I just wanted you to know
+        that I'm genuinely sorry.
+    </p>
+
+
+    <div class="choices">
+
+        <button
+            class="yes"
+            onclick="yesAnswer()">
+
+            Yes 💗
+
+        </button>
+
+
+        <button
+            class="no"
+            id="noButton"
+            onclick="noAnswer()">
+
+            No
+
+        </button>
+
+    </div>
+
+
+    <p id="response"></p>
+
+</section>
+
+
+
+<!-- PAGE 5 -->
+
+<section class="page" id="p5">
+
+    <div class="number">
+        PAGE 05
+    </div>
+
+    <div class="icon">
+        🌸
+    </div>
+
+    <h1>
+        Thank You 💗
+    </h1>
+
+    <p class="text">
+        Whatever your answer was,
+        thank you for reading my little
+        letter until the end.
+
+        <br><br>
+
+        I hope your day becomes
+        a little brighter. ✨
+    </p>
+
+    <button onclick="go(1)">
+        Start Again ↺
+    </button>
+
+</section>
+
+
+<!-- Progress -->
+
+<div class="progress">
+
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+
+</div>
+
+
+</div>
+<script>
+
+let current = 1;
+let noCount = 0;
+
+
+/* =========================
+   PAGE CHANGE
+========================= */
+
+function go(page) {
+
+    document.querySelectorAll(".page").forEach(function(pageElement) {
+
+        pageElement.classList.remove("active");
+
+    });
+
+
+    let selectedPage = document.getElementById("p" + page);
+
+    if (selectedPage) {
+
+        selectedPage.classList.add("active");
+
+    }
+
+
+    document.querySelectorAll(".dot").forEach(function(dot, index) {
+
+        dot.classList.remove("active");
+
+        if (index === page - 1) {
+
+            dot.classList.add("active");
+
+        }
+
+    });
+
+
+    current = page;
+
+}
+
+
+
+/* =========================
+   YES BUTTON
+========================= */
+
+function yesAnswer() {
+
+    let response =
+        document.getElementById("response");
+
+    if (response) {
+
+        response.innerHTML =
+            "You just made this little website very happy. 💕";
+
+    }
+
+
+    celebration();
+
+
+    setTimeout(function() {
+
+        go(5);
+
+    }, 1800);
+
+}
+
+
+
+/* =========================
+   NO BUTTON
+========================= */
+
+function noAnswer() {
+
+    let button =
+        document.getElementById("noButton");
+
+
+    noCount++;
+
+
+    if (noCount === 1) {
+
+        button.innerHTML =
+            "Are you sure? 🥺";
+
+    }
+
+    else if (noCount === 2) {
+
+        button.innerHTML =
+            "Really? 😭";
+
+    }
+
+    else if (noCount === 3) {
+
+        button.innerHTML =
+            "Think again? 🥺";
+
+    }
+
+    else {
+
+        button.innerHTML =
+            "Okay... 😔";
+
+
+        document.getElementById("response").innerHTML =
+            "I understand. Take your time. 💗";
+
+    }
+
+}
+
+
+
+/* =========================
+   CELEBRATION
+========================= */
+
+function celebration() {
+
+    let box =
+        document.getElementById("celebration");
+
+
+    if (!box) {
+
+        return;
+
+    }
+
+
+    box.style.display = "block";
+
+
+    let symbols = [
+        "💗",
+        "💕",
+        "✨",
+        "🌸",
+        "💖",
+        "🎀"
+    ];
+
+
+    for (let i = 0; i < 35; i++) {
+
+        let item =
+            document.createElement("div");
+
+
+        item.className =
+            "confetti";
+
+
+        item.innerHTML =
+            symbols[
+                Math.floor(
+                    Math.random() * symbols.length
+                )
+            ];
+
+
+        item.style.left =
+            Math.random() * 100 + "%";
+
+
+        item.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+
+        box.appendChild(item);
+
+    }
+
+
+    setTimeout(function() {
+
+        box.innerHTML = "";
+
+        box.style.display = "none";
+
+    }, 5000);
+
+}
+
+</script>
+
+<!-- Celebration -->
+
+<div id="celebration"></div>
+
+</body>
+</html>
